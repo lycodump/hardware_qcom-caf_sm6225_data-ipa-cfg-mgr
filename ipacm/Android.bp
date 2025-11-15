@@ -3,8 +3,13 @@ cc_binary {
     name: "ipacm",
 
     local_include_dirs: ["src"] + ["inc"],
-    header_libs: ["device_kernel_headers"]+["qti_kernel_headers",
+    header_libs: ["qti_kernel_headers",
 	"libutils_headers", "libcutils_headers"],
+
+    include_dirs: [
+        "external/libnetfilter_conntrack/include",
+        "external/libnfnetlink/include",
+    ],
 
     cflags: ["-DFEATURE_IPA_ANDROID"] + ["-DFEATURE_IPACM_RESTART"] + [
         "-DFEATURE_IPACM_HAL",
